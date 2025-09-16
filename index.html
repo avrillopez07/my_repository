@@ -1,0 +1,85 @@
+from tkinter import *
+def circulo():
+	def area_circulo():
+		radio_c=float(radio.get())
+		area = radio_c*radio_c*3.14
+		resultado=Label(window_2,text=area)
+		resultado.pack(pady=5)
+		
+
+	window_2=Tk()
+	window_2.title("circulo")
+	window_2.geometry("550x200")
+	etiqueta=Label(window_2,text="ingrese el area")
+	etiqueta.pack(pady=5)
+	radio=Entry(window_2)
+	radio.pack(pady=5)
+	boton_radio=Button(window_2,text="calcular area",command=area_circulo)
+	boton_radio.pack(pady=5)
+	
+	window_2.mainloop()
+	
+
+def cuadrado():
+	def perimetro_cuadrado():
+		lado_c=float(lado.get())
+		perimetro=lado_c*lado_c
+		resultado=Label(window_3,text=perimetro)
+		resultado.pack(pady=5)
+		
+
+	window_3=Tk()
+	window_3.title("cuadrado")
+	window_3.geometry("550x200")
+	etiqueta=Label(window_3,text="ingrese el lado")
+	etiqueta.pack(pady=5)
+	lado=Entry(window_3)
+	lado.pack(pady=5)
+	boton_lado=Button(window_3,text="calcular perimetro",command=perimetro_cuadrado)
+	boton_lado.pack(pady=5)
+		
+	window_3.mainloop()
+	
+
+def triangulo():
+	def area_triangulo():
+		base_t=float(base.get())
+		altura_t=float(altura.get())
+		area = (base_t * altura_t) / 2	
+		resultado=Label(window_4,text=area)
+		resultado.pack(pady=5)
+		
+		window_4=Tk()
+		window_4.title("triangulo")
+		window_4.geometry("550x200")
+		etiqueta=Label(window_4,text="ingrese la base y altura")
+		etiqueta.pack(pady=5)
+		base=Entry(window_4)
+		base.pack(pady=5)
+		altura=Entry(window_4)
+		altura.pack(pady=5)
+		boton_base=Button(window_4,text="calcular base del triangulo",command=area_triangulo)
+		boton_base.pack(pady=5)
+		boton_altura=Button(window_4,text="calcular altura del triangulo",command=area_triangulo)
+		boton_altura.pack(pady=5)
+		window_4.mainloop()
+
+	
+#pantalla principal
+window=Tk()
+window.title("Figuras geometricas")
+window.geometry("550x200")
+
+boton_1=Button(window,text="circulo",command=circulo)
+boton_1.pack(pady=5)
+
+boton_2=Button(window,text="cuadrado",command=cuadrado)
+boton_2.pack(pady=5)
+
+boton_3=Button(window,text="triangulo")
+boton_3.pack(pady=5)
+
+boton_4=Button(window,text="rectangulo")
+boton_4.pack(pady=5)
+
+window.mainloop()
